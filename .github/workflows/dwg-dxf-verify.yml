@@ -147,6 +147,7 @@ jobs:
         with:
           fetch-depth: 0
           submodules: recursive
+          persist-credentials: false
 
       - name: Install test dependencies
         run: |
@@ -204,6 +205,7 @@ jobs:
         with:
           fetch-depth: 0
           submodules: recursive
+          persist-credentials: false
 
       - name: Install Qt6
         uses: jurplel/install-qt-action@v4
