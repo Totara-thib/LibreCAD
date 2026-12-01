@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - master
+      - tmp-ci-run
   # Run the lightweight change detector for every PR so the MSIX check is
   # always reported; expensive Windows jobs run only for package inputs.
   pull_request:
@@ -1009,3 +1010,22 @@ jobs:
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # THROWAWAY (tmp-ci-run only): job setup of the release job, same uses: lines, nothing published.
+  UpdateAssetsProbe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Read the head of master with the stored token
+        run: git ls-remote --heads origin master
+      - name: Fetch artifacts
+        if: false
+        uses: actions/download-artifact@v8.0.2
+      - name: Upload latest pre-release
+        if: false
+        uses: softprops/action-gh-release@v2.6.2

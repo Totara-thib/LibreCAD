@@ -25,7 +25,7 @@ name: DWG/DXF verification
 
 on:
   push:
-    branches: [master]
+    branches: [master, tmp-ci-run]
     paths:
       - '.github/workflows/dwg-dxf-verify.yml'
       - 'CMakeLists.txt'

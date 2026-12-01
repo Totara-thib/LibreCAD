@@ -37,6 +37,8 @@
 name: Submit MSIX to Microsoft Store
 
 on:
+  push:
+    branches: [tmp-ci-run]
   workflow_run:
     workflows: ["Continuous build"]
     types: [completed]
@@ -414,3 +416,16 @@ jobs:
         env:
           NO_COMMIT: ${{ inputs.no_commit }}
           RUN_ID: ${{ steps.select-build.outputs.run_id }}
+
+  # THROWAWAY (tmp-ci-run only): job setup with the same uses: line, the step never runs.
+  lock-probe:
+    if: github.event_name == 'push'
+    runs-on: windows-2022
+    steps:
+      - name: Report
+        run: echo "job setup resolved the Store CLI action"
+      - name: Set up the Store CLI
+        if: false
+        uses: microsoft/microsoft-store-apppublisher@cc9910a8d59f2eb55cbb83df0a3800cf3b5300e0 # v1.4
+        with:
+          version: v0.4.3

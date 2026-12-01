@@ -15,7 +15,7 @@ name: Text foundations
 
 on:
   push:
-    branches: [master]
+    branches: [master, tmp-ci-run]
     paths:
       - '.github/workflows/text-foundations.yml'
       - 'CMakeLists.txt'
